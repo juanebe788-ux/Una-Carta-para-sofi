@@ -1,0 +1,6 @@
+{
+  "name": "Carta de Cumpleaños",
+  "description": "Una experiencia digital interactiva en forma de carta desplegable de cumpleaños con rosas rojas, cielo estrellado y detalles dorados.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

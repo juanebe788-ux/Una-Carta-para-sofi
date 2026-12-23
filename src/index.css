@@ -1,0 +1,346 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-handwriting: "Caveat", "Cormorant Garamond", Georgia, cursive;
+
+  --color-crimson: #9e1432;
+  --color-crimson-deep: #6b0b21;
+  --color-wine: #3d0614;
+  --color-burgundy: #190308;
+  --color-cherry: #b81d3d;
+  --color-blush: #f2cdd3;
+  --color-ivory: #faf4ec;
+  --color-ink: #2a1015;
+  --color-gold: #d2b173;
+  --color-gold-light: #ebd29f;
+}
+
+@layer base {
+  html {
+    background-color: #160207;
+    color: #faf4ec;
+    font-family: var(--font-display);
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+    min-height: 100svh;
+    background-color: #160207;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 1.5px solid #ebd29f;
+    outline-offset: 3px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-handwriting {
+  font-family: var(--font-handwriting);
+}
+
+/* Warm ivory cotton stationery paper */
+.stationery-paper {
+  background-color: #faf4ec;
+  background-image:
+    radial-gradient(ellipse at 20% 0%, rgba(255, 255, 255, 0.78) 0%, transparent 56%),
+    radial-gradient(ellipse at 82% 100%, rgba(226, 198, 178, 0.36) 0%, transparent 58%),
+    radial-gradient(rgba(110, 26, 42, 0.032) 1px, transparent 0);
+  background-size: 100% 100%, 100% 100%, 16px 16px;
+}
+
+/* Alternating subtle lighting per accordion panel so creases look physically folded */
+.accordion-panel-even {
+  background-color: #fbf6ef;
+  background-image:
+    linear-gradient(180deg, rgba(130, 82, 68, 0.07) 0%, rgba(255, 255, 255, 0.25) 14%, rgba(255, 255, 255, 0.06) 86%, rgba(120, 72, 58, 0.06) 100%),
+    radial-gradient(rgba(110, 26, 42, 0.028) 1px, transparent 0);
+  background-size: 100% 100%, 16px 16px;
+}
+
+.accordion-panel-odd {
+  background-color: #f6ede2;
+  background-image:
+    linear-gradient(180deg, rgba(112, 64, 52, 0.1) 0%, rgba(255, 252, 247, 0.18) 18%, rgba(246, 237, 226, 0.08) 84%, rgba(112, 64, 52, 0.085) 100%),
+    radial-gradient(rgba(110, 26, 42, 0.032) 1px, transparent 0);
+  background-size: 100% 100%, 16px 16px;
+}
+
+/* Physical paper crease line connecting adjacent unfolded panels */
+.paper-crease {
+  position: relative;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(138, 88, 72, 0.22) 10%,
+    rgba(110, 56, 46, 0.34) 50%,
+    rgba(138, 88, 72, 0.22) 90%,
+    transparent 100%
+  );
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.72),
+    0 -3px 8px rgba(74, 24, 30, 0.08),
+    0 5px 12px rgba(74, 24, 30, 0.09);
+}
+
+/* Physical accordion 3D fold wrapper */
+.fold-perspective {
+  perspective: 1800px;
+  perspective-origin: 50% 0%;
+}
+
+.fold-slot {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fold-slot.is-unfolded {
+  grid-template-rows: 1fr;
+}
+
+.fold-slot-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.fold-leaf {
+  transform-origin: top center;
+  transform: rotateX(-78deg) translate3d(0, -10px, 0);
+  opacity: 0;
+  transition:
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.55s ease;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+.fold-slot.is-unfolded .fold-leaf {
+  transform: rotateX(0deg) translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+/* Subtle folded shadow overlay that sweeps away as a leaf flattens */
+.fold-leaf-shadow {
+  background: linear-gradient(180deg, rgba(46, 10, 18, 0.26) 0%, rgba(46, 10, 18, 0.08) 42%, transparent 100%);
+  opacity: 1;
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fold-slot.is-unfolded .fold-leaf-shadow {
+  opacity: 0;
+}
+
+/* Bottom folded stack edge peeking beneath the currently open edge */
+.folded-paper-stack {
+  background: linear-gradient(180deg, #ede1d2 0%, #e4d4c1 100%);
+  box-shadow: inset 0 2px 4px rgba(72, 24, 30, 0.14);
+}
+
+/* Rich crimson-wine textured envelope stock */
+.envelope-crimson {
+  background-color: #460717;
+  background-image:
+    linear-gradient(148deg, rgba(168, 27, 57, 0.36) 0%, rgba(44, 5, 14, 0.68) 100%),
+    radial-gradient(rgba(242, 205, 211, 0.05) 1px, transparent 0);
+  background-size: 100% 100%, 5px 5px;
+}
+
+/* 3D envelope perspective mechanics */
+.envelope-stage {
+  perspective: 1500px;
+}
+
+.envelope-flap-top {
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  transition: transform 0.92s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.envelope-flap-top.is-open {
+  transform: rotateX(176deg);
+}
+
+.envelope-letter-sheet {
+  transition:
+    transform 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.7s ease;
+  will-change: transform, opacity;
+}
+
+/* Subtle organic rose breathing motion */
+@keyframes roseBreathe {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) scale(1.022);
+  }
+}
+
+.animate-rose-breathe {
+  animation: roseBreathe 7.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Twinkling stars */
+@keyframes twinkleSoft {
+  0%, 100% {
+    opacity: 0.24;
+    transform: scale(0.86);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.14);
+  }
+}
+
+.animate-twinkle {
+  animation: twinkleSoft var(--twinkle-duration, 4.4s) ease-in-out var(--twinkle-delay, 0s) infinite;
+  will-change: opacity, transform;
+}
+
+/* Falling crimson rose petals */
+@keyframes petalDrift {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg) rotateX(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--petal-opacity, 0.74);
+  }
+  50% {
+    transform: translate3d(var(--petal-sway, 44px), 48vh, 0) rotate(148deg) rotateX(48deg);
+  }
+  85% {
+    opacity: var(--petal-opacity, 0.65);
+  }
+  100% {
+    transform: translate3d(calc(var(--petal-sway, 44px) * -0.6), 112vh, 0) rotate(318deg) rotateX(10deg);
+    opacity: 0;
+  }
+}
+
+.animate-petal {
+  animation: petalDrift var(--petal-duration, 15s) linear var(--petal-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes petalBurstFall {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.75) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.94;
+  }
+  100% {
+    transform: translate3d(var(--burst-x, 80px), var(--burst-y, 330px), 0) scale(1.06) rotate(var(--burst-rot, 240deg));
+    opacity: 0;
+  }
+}
+
+.animate-petal-burst {
+  animation: petalBurstFall var(--burst-duration, 3.8s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* Interactive star halo glow */
+@keyframes starHalo {
+  0%, 100% {
+    opacity: 0.34;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scale(1.16);
+  }
+}
+
+.animate-star-halo {
+  animation: starHalo 3.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Gentle reveal animation */
+@keyframes riseFade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-rise-fade {
+  animation: riseFade 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Soft spinning record disc when music plays */
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-slow-spin {
+  animation: slowSpin 16s linear infinite;
+  will-change: transform;
+}
+
+/* Music playback bars */
+@keyframes softBar {
+  0%, 100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-sound-bar {
+  transform-origin: bottom center;
+  animation: softBar 1.15s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rose-breathe,
+  .animate-twinkle,
+  .animate-petal,
+  .animate-petal-burst,
+  .animate-star-halo,
+  .animate-slow-spin,
+  .animate-sound-bar {
+    animation: none !important;
+  }
+
+  .animate-rise-fade {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .fold-slot,
+  .fold-leaf,
+  .fold-leaf-shadow,
+  .envelope-flap-top,
+  .envelope-letter-sheet {
+    transition-duration: 0.2s !important;
+  }
+}
